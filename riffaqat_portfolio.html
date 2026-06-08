@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riffaqat Hussain — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a08;
+      --bg2: #111110;
+      --bg3: #1a1a18;
+      --accent: #c8f060;
+      --accent2: #8bb83a;
+      --text: #f0ede6;
+      --muted: #7a7870;
+      --border: rgba(255, 255, 255, 0.07);
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(10, 10, 8, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 30%, rgba(200, 240, 96, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200, 240, 96, 0.04) 0%, transparent 60%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-headline {
+      font-family: var(--font-head);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline .outline {
+      -webkit-text-stroke: 1px rgba(240, 237, 230, 0.3);
+      color: transparent;
+    }
+
+    .hero-headline .accent {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #0a0a08;
+      padding: 0.8rem 1.75rem;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #d8f570;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      padding: 0.8rem 1.75rem;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: 3rem;
+      bottom: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: right;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 7rem 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-left .big-quote {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 2rem 0;
+    }
+
+    .about-left .big-quote em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .about-body {
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-right {
+      padding-top: 4rem;
+    }
+
+    .about-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .about-card-val {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .about-card-val a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .about-card-val a:hover {
+      text-decoration: underline;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .skill-pill:hover {
+      color: var(--accent);
+      border-color: var(--accent2);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--bg2);
+    }
+
+    .exp-list {
+      margin-top: 3rem;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 0.3rem;
+    }
+
+    .exp-role {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+    }
+
+    .exp-bullets li {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 300;
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    #projects {}
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      margin-top: 3rem;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .project-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      background: var(--bg2);
+    }
+
+    .project-num {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .project-title {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .project-highlight {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── EXPERTISE ── */
+    #expertise {
+      background: var(--bg2);
+    }
+
+    .expertise-list {
+      margin-top: 3rem;
+    }
+
+    .expertise-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .expertise-item:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .expertise-num {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      padding-top: 0.25rem;
+    }
+
+    .expertise-name {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .expertise-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 300;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      max-width: 220px;
+    }
+
+    .expertise-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── EDUCATION & CERTS ── */
+    #education {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .cert-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .cert-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .cert-name {
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .cert-issuer {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 0 1rem;
+    }
+
+    .cert-date {
+      color: var(--accent2);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg2);
+      text-align: center;
+    }
+
+    #contact .section-title {
+      font-size: clamp(2.8rem, 5vw, 5rem);
+    }
+
+    #contact .section-title .outline {
+      -webkit-text-stroke: 1px rgba(240, 237, 230, 0.2);
+      color: transparent;
+    }
+
+    .contact-sub {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 1rem auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.25rem;
+      border-radius: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+      border-color: var(--accent2);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      background: var(--bg2);
+    }
+
+    .ticker {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 2.5rem;
+    }
+
+    .ticker-item span {
+      color: var(--accent);
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero,
+      section {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      #hero {
+        padding-bottom: 3rem;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      #about,
+      #education {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .expertise-item {
+        grid-template-columns: 40px 1fr;
+      }
+
+      .expertise-tags {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Riffaqat Hussain</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-eyebrow">AI Engineer & Robotics Developer</div>
+    <h1 class="hero-headline">
+      Build<br>
+      <span class="outline">Intelligent</span><br>
+      <span class="accent">Machines.</span>
+    </h1>
+    <p class="hero-sub">
+      Turning computer vision, robotics, and large language models into industrial-grade systems from cobots at
+      ARENA2036 to agentic apps that act.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">89%</div>
+        <div class="hero-stat-label">Detection Accuracy</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">6+</div>
+        <div class="hero-stat-label">Live AI Projects</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3.58</div>
+        <div class="hero-stat-label">University CGPA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span class="ticker-item">Computer Vision <span>✦</span></span>
+      <span class="ticker-item">YOLO & SAM-3 Fine-tuning <span>✦</span></span>
+      <span class="ticker-item">Robotics & Cobot Integration <span>✦</span></span>
+      <span class="ticker-item">LLM Agents & n8n Workflows <span>✦</span></span>
+      <span class="ticker-item">ARENA2036 Research Campus <span>✦</span></span>
+      <span class="ticker-item">Neura LARA Cobot <span>✦</span></span>
+      <span class="ticker-item">PyTorch · TensorFlow · OpenCV <span>✦</span></span>
+      <span class="ticker-item">Computer Vision <span>✦</span></span>
+      <span class="ticker-item">YOLO & SAM-3 Fine-tuning <span>✦</span></span>
+      <span class="ticker-item">Robotics & Cobot Integration <span>✦</span></span>
+      <span class="ticker-item">LLM Agents & n8n Workflows <span>✦</span></span>
+      <span class="ticker-item">ARENA2036 Research Campus <span>✦</span></span>
+      <span class="ticker-item">Neura LARA Cobot <span>✦</span></span>
+      <span class="ticker-item">PyTorch · TensorFlow · OpenCV <span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left fade-up">
+      <p class="section-tag">About Me</p>
+      <h2 class="section-title">Forged at the<br>intersection of<br>AI & Steel.</h2>
+      <p class="big-quote">Building systems that <em>see, decide,</em> and <em>act</em> — in factories, on phones, and
+        in the cloud.</p>
+      <p class="about-body">I'm an AI Research Engineer currently working at ADDITECH-SIM within ARENA2036, Stuttgart,
+        one of Europe's leading automotive research campuses. My daily work involves fine-tuning vision models like
+        SAM-3 and training YOLO variants on custom industrial datasets, then deploying them into real cobot (Neura LARA)
+        pipelines.</p>
+      <p class="about-body">Parallel to research, I've shipped production-grade AI applications: fire detection systems,
+        gas monitoring apps, agentic scholarship matchers, and real-time traffic simulators all with documented,
+        measurable results.</p>
+      <div class="skills-grid">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">PyTorch</span>
+        <span class="skill-pill">TensorFlow</span>
+        <span class="skill-pill">OpenCV</span>
+        <span class="skill-pill">YOLO</span>
+        <span class="skill-pill">SAM-3</span>
+        <span class="skill-pill">Robodk</span>
+        <span class="skill-pill">LLMs</span>
+        <span class="skill-pill">n8n</span>
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">C++</span>
+      </div>
+    </div>
+    <div class="about-right fade-up">
+      <div class="about-card">
+        <div class="about-card-label">Currently Based</div>
+        <div class="about-card-val">Islamabad, Pakistan · Remote → Stuttgart, DE</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Current Role</div>
+        <div class="about-card-val">AI Research Engineer @ ADDITECH-SIM, ARENA2036</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Education</div>
+        <div class="about-card-val">BSIT, NUML Islamabad (CGPA 3.58 / 4.0)</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Email</div>
+        <div class="about-card-val"><a href="mailto:riffaqathussain210@gmail.com">riffaqathussain210@gmail.com</a></div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">LinkedIn</div>
+        <div class="about-card-val"><a href="https://linkedin.com/in/riffaqat-hussain/"
+            target="_blank">linkedin.com/in/riffaqat-hussain</a></div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Phone</div>
+        <div class="about-card-val">+92-309-5697928</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Languages</div>
+        <div class="about-card-val">Urdu C2 · Pashto C2 · English B2 · German A2</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-tag fade-up">Work History</p>
+    <h2 class="section-title fade-up">Where I've<br>Built Things.</h2>
+    <div class="exp-list">
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">Nov 2025 – Present<br>Remote · Stuttgart, DE</div>
+        <div>
+          <div class="exp-role">AI Research Engineer & Developer</div>
+          <div class="exp-company">ADDITECH-SIM · ARENA2036, Stuttgart</div>
+          <ul class="exp-bullets">
+            <li>Fine-tuning SAM-3 on custom ARENA2036 industrial datasets for image perception, alongside training
+              YOLO Family and RF-DETR models achieving up to 89% detection accuracy.</li>
+            <li>Building RoboDK simulations for Neura LARA cobot applications, integrating AI perception models to
+              enhance robotic vision, interaction, and task intelligence.</li>
+            <li>Contributing to ShopFloor Vision, a dual-engine AI object detection system powering smart factory
+              automation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-up">
+        <div class="exp-date">Oct 2025 – Jun 2026<br>Rawalpindi, Pakistan</div>
+        <div>
+          <div class="exp-role">AI Engineer</div>
+          <div class="exp-company">Technology Junction · National Aerospace Science & Technology Park</div>
+          <ul class="exp-bullets">
+            <li>Developed computer vision solutions using Python, OpenCV, and deep learning (YOLO/CNNs), including a
+              fire detection system with 91% accuracy and a mall monitoring system at 80% accuracy.</li>
+            <li>Designed and deployed n8n AI agents integrating LLMs, REST APIs, and automation workflows to streamline
+              business processes and enhance AI-driven application performance.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-tag fade-up">Selected Work</p>
+    <h2 class="section-title fade-up">Projects That<br>Ship Results.</h2>
+    <div class="projects-grid fade-up">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-highlight">Hackathon · May 2026</div>
+        <div class="project-title">Wazifa AI</div>
+        <p class="project-desc">Agentic Android app built for Google Antigravity Hackathon. Autonomously scans student
+          documents, matches 50+ scholarships, detects application gaps, drafts recommendation emails, and simulates
+          form submission, a complete input → insight → action → outcome pipeline with live agent reasoning traces.</p>
+        <div class="project-tags">
+          <span class="project-tag">Google Antigravity</span>
+          <span class="project-tag">Agentic AI</span>
+          <span class="project-tag">Android</span>
+          <span class="project-tag">LLM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-title">Autonomous Driving Simulator</div>
+        <p class="project-desc">3D virtual environment for testing self-driving algorithms. Engineered AI-driven traffic
+          systems using pure-pursuit controllers and simulated sensor raycasting, achieving real-time collision
+          detection across 10+ dynamic traffic scenarios with sub-20ms environment perception latency.</p>
+        <div class="project-tags">
+          <span class="project-tag">3D Simulation</span>
+          <span class="project-tag">Pure-Pursuit</span>
+          <span class="project-tag">Sensor Fusion</span>
+          <span class="project-tag">Real-Time AI</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-title">Gas Guard AI</div>
+        <p class="project-desc">Cross-platform mobile app for smart gas monitoring and safety management. Delivers
+          real-time hazard alerts within 2 seconds of threshold breach, reducing manual safety checks by ~70% through
+          live sensor dashboards and automated tracking across Android and iOS.</p>
+        <div class="project-tags">
+          <span class="project-tag">Cross-Platform</span>
+          <span class="project-tag">IoT Sensors</span>
+          <span class="project-tag">Real-Time Alerts</span>
+          <span class="project-tag">Safety AI</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-title">Resume Helper AI</div>
+        <p class="project-desc">Privacy-first, 100% locally-hosted AI resume auditor that provides rigorous, actionable
+          feedback mimicking an engineering manager, completely eliminating API costs and ensuring zero data leaves the
+          user's machine.</p>
+        <div class="project-tags">
+          <span class="project-tag">Local LLM</span>
+          <span class="project-tag">Privacy-First</span>
+          <span class="project-tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-highlight">FYP · Award Winner</div>
+        <div class="project-title">Intelligent Road Security & Surveillance System</div>
+        <p class="project-desc">Final Year Project at NUML, real-time smart city surveillance using YOLO, OpenCV, and
+          Python. Achieved 80% detection accuracy for fire, weapons, potholes, face recognition, and emergency vehicles.
+          Selected for university exhibition and presented to industry representatives.</p>
+        <div class="project-tags">
+          <span class="project-tag">YOLO</span>
+          <span class="project-tag">OpenCV</span>
+          <span class="project-tag">Smart City</span>
+          <span class="project-tag">Edge AI</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-title">LARA Cobot Automation</div>
+        <p class="project-desc">Industrial robotics work at ARENA2036 integrating AI perception with Neura LARA cobots.
+          Building RoboDK simulations for pharmaceutical vial inspection, packaging automation, and pick-and-place
+          sorting with custom gripper hardware.</p>
+        <div class="project-tags">
+          <span class="project-tag">RoboDK</span>
+          <span class="project-tag">Neura LARA</span>
+          <span class="project-tag">Industrial AI</span>
+          <span class="project-tag">ARENA2036</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <p class="section-tag fade-up">Capabilities</p>
+    <h2 class="section-title fade-up">Where I<br>Operate Best.</h2>
+    <div class="expertise-list fade-up">
+
+      <div class="expertise-item">
+        <div class="expertise-num">I</div>
+        <div>
+          <div class="expertise-name">Computer Vision</div>
+          <div class="expertise-desc">Object detection, segmentation, and fine-tuning vision models on custom industrial
+            datasets. YOLO variants, SAM-3, RF-DETR, and custom CNNs built with PyTorch and TensorFlow.</div>
+        </div>
+        <div class="expertise-tags">
+          <span class="expertise-tag">YOLO</span>
+          <span class="expertise-tag">SAM-3</span>
+          <span class="expertise-tag">OpenCV</span>
+          <span class="expertise-tag">PyTorch</span>
+          <span class="expertise-tag">VLM</span>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <div class="expertise-num">II</div>
+        <div>
+          <div class="expertise-name">Industrial Robotics</div>
+          <div class="expertise-desc">Integrating AI perception into cobot workflows. RoboDK simulation, cobot task
+            programming, and building the vision-action loop from raw camera feed to robot command.</div>
+        </div>
+        <div class="expertise-tags">
+          <span class="expertise-tag">RoboDK</span>
+          <span class="expertise-tag">Neura LARA</span>
+          <span class="expertise-tag">Simulation</span>
+          <span class="expertise-tag">Cobot Integration</span>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <div class="expertise-num">III</div>
+        <div>
+          <div class="expertise-name">Agentic AI & LLMs</div>
+          <div class="expertise-desc">Designing multi-step AI agents that reason, plan, and execute. n8n workflow
+            automation, REST API orchestration, and building agent pipelines that deliver measurable end-to-end
+            outcomes.</div>
+        </div>
+        <div class="expertise-tags">
+          <span class="expertise-tag">LLMs</span>
+          <span class="expertise-tag">n8n</span>
+          <span class="expertise-tag">Prompt Engineering</span>
+          <span class="expertise-tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <div class="expertise-num">IV</div>
+        <div>
+          <div class="expertise-name">AI Application Development</div>
+          <div class="expertise-desc">Shipping full-stack AI products, from model training to mobile/web deployment.
+            Python + Flask + React stacks, Docker containers, and cross-platform mobile apps with real-time sensor
+            integration.</div>
+        </div>
+        <div class="expertise-tags">
+          <span class="expertise-tag">Python</span>
+          <span class="expertise-tag">React</span>
+          <span class="expertise-tag">Flask</span>
+          <span class="expertise-tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="expertise-item">
+        <div class="expertise-num">V</div>
+        <div>
+          <div class="expertise-name">Model Training & Fine-Tuning</div>
+          <div class="expertise-desc">Data preprocessing, custom dataset construction, training and fine-tuning deep
+            learning models from scratch or from pretrained checkpoints. Benchmark-driven iteration to hit accuracy
+            targets.</div>
+        </div>
+        <div class="expertise-tags">
+          <span class="expertise-tag">Fine-Tuning</span>
+          <span class="expertise-tag">TensorFlow</span>
+          <span class="expertise-tag">Numpy</span>
+          <span class="expertise-tag">Data Prep</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION & CERTS -->
+  <section id="education">
+    <div class="fade-up">
+      <p class="section-tag">Education</p>
+      <h2 class="section-title">Academic<br>Foundation.</h2>
+      <div style="margin-top: 2rem;">
+        <div class="about-card">
+          <div class="about-card-label">Degree</div>
+          <div class="about-card-val">BSIT — Bachelor of Information Technology</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Institution</div>
+          <div class="about-card-val">National University of Modern Languages (NUML), Islamabad</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Duration</div>
+          <div class="about-card-val">2021 – 2025</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">CGPA</div>
+          <div class="about-card-val" style="color: var(--accent);">3.58 / 4.0</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Honours</div>
+          <div class="about-card-val">Final Year Project selected for exhibition, presented to industry
+            representatives, May 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <p class="section-tag">Certifications</p>
+      <h2 class="section-title">Continuous<br>Learning.</h2>
+      <ul class="cert-list">
+        <li>
+          <span class="cert-name">RoboDK Training</span>
+          <span class="cert-issuer">RoboDK Academy</span>
+          <span class="cert-date">Mar 2026</span>
+        </li>
+        <li>
+          <span class="cert-name">Vision Language Models Bootcamp</span>
+          <span class="cert-issuer">OpenCV University</span>
+          <span class="cert-date">Feb 2026</span>
+        </li>
+        <li>
+          <span class="cert-name">AI Apps with Python & Flask</span>
+          <span class="cert-issuer">Coursera</span>
+          <span class="cert-date">Jan 2026</span>
+        </li>
+        <li>
+          <span class="cert-name">Amal Career-Prep Fellowship</span>
+          <span class="cert-issuer">Amal Academy</span>
+          <span class="cert-date">Dec 2025</span>
+        </li>
+        <li>
+          <span class="cert-name">Google AI Essentials</span>
+          <span class="cert-issuer">Coursera</span>
+          <span class="cert-date">Dec 2025</span>
+        </li>
+        <li>
+          <span class="cert-name">Computer Vision: Face Recognition</span>
+          <span class="cert-issuer">Coursera</span>
+          <span class="cert-date">Feb 2025</span>
+        </li>
+        <li>
+          <span class="cert-name">Prompt Engineering for ChatGPT</span>
+          <span class="cert-issuer">Coursera</span>
+          <span class="cert-date">Feb 2025</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-tag fade-up">Let's Connect</p>
+    <h2 class="section-title fade-up">Ready to Build<br><span class="outline">Something</span><br>Real?</h2>
+    <p class="contact-sub fade-up">Whether it's an industrial AI system, a computer vision pipeline, or an agentic
+      product — let's talk about what you're trying to build.</p>
+    <a href="mailto:riffaqathussain210@gmail.com" class="btn-primary fade-up"
+      style="display:inline-flex; margin: 0 auto;">Send an Email →</a>
+    <div class="contact-links fade-up">
+      <a href="mailto:riffaqathussain210@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://linkedin.com/in/riffaqat-hussain/" target="_blank" class="contact-link">↗ LinkedIn</a>
+      <a href="tel:+923095697928" class="contact-link">✆ Phone</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Riffaqat Hussain</div>
+    <div>AI Engineer · ARENA2036 · Islamabad, Pakistan</div>
+    <div>© 2026 · All rights reserved</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
